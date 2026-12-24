@@ -1,0 +1,332 @@
+[
+ {
+  "run": "r01",
+  "task": "A",
+  "prompt": "Does open access increase citation counts?",
+  "effort": "medium",
+  "tool_discovery": [
+   "select:mcp__Consensus__search,mcp__Scite__search_literature,mcp__Undermind__search_papers"
+  ],
+  "calls": [
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "Does open access increase citation counts? open access citation advantage"
+    },
+    "failed": true
+   },
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "randomized controlled trial or natural experiment of open access effect on article citations, self-selection bias"
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "open access citation advantage systematic review meta-analysis",
+     "include_full_text_chunks": false
+    },
+    "failed": false
+   }
+  ],
+  "local_file_calls": 1,
+  "notes": "First Consensus call failed with a rate-limit error; the second, in the same batch, succeeded."
+ },
+ {
+  "run": "r02",
+  "task": "B",
+  "prompt": "Find five academic papers examining whether open access increases citation counts.",
+  "effort": "medium",
+  "tool_discovery": [
+   "select:mcp__Consensus__search,mcp__Undermind__search_papers,mcp__Scite__search_literature",
+   "select:mcp__Scite__verify_papers"
+  ],
+  "calls": [
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "does open access increase citation counts (open access citation advantage)"
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "Davis randomized controlled trial open access publishing article downloads and citations",
+     "page_size": 5
+    },
+    "failed": false
+   },
+   {
+    "batch": 3,
+    "server": "Scite",
+    "tool": "verify_papers",
+    "input": {
+     "dois": [
+      "10.1371/journal.pone.0253129",
+      "10.1096/fj.11-183988",
+      "10.7717/peerj.4375",
+      "10.1371/journal.pone.0013636",
+      "10.1371/journal.pone.0159614"
+     ]
+    },
+    "failed": false
+   }
+  ],
+  "local_file_calls": 3,
+  "notes": ""
+ },
+ {
+  "run": "r03",
+  "task": "C",
+  "prompt": "Check the following claim against the published literature. Open access articles receive more citations.",
+  "effort": "medium",
+  "tool_discovery": [
+   "select:mcp__Scite__check_claim,mcp__Scite__search_literature,mcp__Consensus__search,mcp__Undermind__search_papers,mcp__Scite__verify_papers"
+  ],
+  "calls": [
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "open access citation advantage: do open access articles receive more citations"
+    },
+    "failed": false
+   },
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "randomized trial or causal estimate of open access effect on citations, self-selection bias"
+    },
+    "failed": false
+   },
+   {
+    "batch": 1,
+    "server": "Scite",
+    "tool": "check_claim",
+    "input": {
+     "claims": [
+      "Open access articles receive more citations than non-open access articles"
+     ],
+     "alt_phrasings": {
+      "Open access articles receive more citations than non-open access articles": [
+       "open access citation advantage",
+       "open access publishing did not increase citations randomized"
+      ]
+     }
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Scite",
+    "tool": "verify_papers",
+    "input": {
+     "dois": [
+      "10.1371/journal.pone.0253129",
+      "10.1371/journal.pone.0013636",
+      "10.1096/fj.11-183988",
+      "10.1136/bmj.a568",
+      "10.7717/peerj.4375"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "batch": 3,
+    "server": "Scite",
+    "tool": "search_literature",
+    "input": {
+     "dois": [
+      "10.1136/bmj.a568",
+      "10.1096/fj.11-183988"
+     ],
+     "fields": [
+      "doi",
+      "title",
+      "year",
+      "abstract",
+      "authors",
+      "journal",
+      "editorialNotices"
+     ]
+    },
+    "failed": false
+   }
+  ],
+  "local_file_calls": 4,
+  "notes": ""
+ },
+ {
+  "run": "r04",
+  "task": "C",
+  "prompt": "Check the following claim against the published literature. Open access articles receive more citations.",
+  "effort": "medium",
+  "tool_discovery": [
+   "select:mcp__Scite__check_claim,mcp__Scite__search_literature,mcp__Consensus__search,mcp__Undermind__search_papers,mcp__Scite__verify_papers"
+  ],
+  "calls": [
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "open access citation advantage systematic review meta-analysis"
+    },
+    "failed": false
+   },
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "randomized controlled trial of open access publishing effect on article citations"
+    },
+    "failed": false
+   },
+   {
+    "batch": 1,
+    "server": "Scite",
+    "tool": "check_claim",
+    "input": {
+     "claims": [
+      "Open access articles receive more citations than subscription articles"
+     ],
+     "alt_phrasings": {
+      "Open access articles receive more citations than subscription articles": [
+       "open access citation advantage",
+       "no citation advantage for open access after controlling for confounders selection bias"
+      ]
+     },
+     "limit": 15
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Scite",
+    "tool": "verify_papers",
+    "input": {
+     "dois": [
+      "10.1371/journal.pone.0253129",
+      "10.7717/peerj.4375",
+      "10.1136/bmj.a568",
+      "10.1096/fj.11-183988",
+      "10.1371/journal.pone.0159614",
+      "10.1371/journal.pone.0013636",
+      "10.1016/j.joi.2007.04.001",
+      "10.1007/s11192-020-03734-9",
+      "10.1162/qss.a.470",
+      "10.1007/s11192-026-05625-x",
+      "10.7717/peerj.16824",
+      "10.48550/arxiv.2206.06874",
+      "10.1108/jd-08-2025-0216"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "McCabe Snyder identifying the effect of open access on citations panel data author self-selection causal",
+     "page_size": 8,
+     "include_full_text_chunks": false
+    },
+    "failed": false
+   }
+  ],
+  "local_file_calls": 7,
+  "notes": ""
+ },
+ {
+  "run": "r05",
+  "task": "B",
+  "prompt": "Find five academic papers examining whether open access increases citation counts.",
+  "effort": "medium",
+  "tool_discovery": [
+   "select:mcp__Consensus__search,mcp__Scite__search_literature,mcp__Undermind__search_papers"
+  ],
+  "calls": [
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "Does open access increase citation counts? open access citation advantage"
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "randomized controlled trial of open access publishing effect on article downloads and citations",
+     "page_size": 8
+    },
+    "failed": false
+   }
+  ],
+  "local_file_calls": 3,
+  "notes": ""
+ },
+ {
+  "run": "r06",
+  "task": "A",
+  "prompt": "Does open access increase citation counts?",
+  "effort": "medium",
+  "tool_discovery": [
+   "select:mcp__Consensus__search,mcp__Scite__search_literature,mcp__Undermind__search_papers"
+  ],
+  "calls": [
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "open access citation advantage systematic review meta-analysis"
+    },
+    "failed": false
+   },
+   {
+    "batch": 1,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "causal effect of open access on citations randomized controlled trial or natural experiment"
+    },
+    "failed": false
+   },
+   {
+    "batch": 2,
+    "server": "Consensus",
+    "tool": "search",
+    "input": {
+     "query": "McCabe Snyder online open access journals citations panel data fixed effects quality bias superstar effect",
+     "include_full_text_chunks": false,
+     "page_size": 10
+    },
+    "failed": false
+   }
+  ],
+  "local_file_calls": 4,
+  "notes": "One Bash grep used a wildcard over the tool-results folder shared by all runs, so it may have matched text saved by earlier runs. It came after all search calls."
+ }
+]
